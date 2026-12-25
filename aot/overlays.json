@@ -1,0 +1,54 @@
+{
+  "schema": "psxrecomp AOT methods v1",
+  "game_id": "SLES-02537",
+  "disc_hashes": {
+    "sha256": "76c717d7ca2a99b4a66e692889f277fef8db80761849c11c15c85d7f30436872"
+  },
+  "static_output": "generated/overlays_static.c",
+  "images": [
+    {
+      "method": "psx_exe",
+      "files": [
+        "BISHI1.EXE"
+      ],
+      "entries": [],
+      "excluded_ranges": [
+        {
+          "start": "0x80010000",
+          "end": "0x80014cdc",
+          "sha256": "da12b0b0579b9261ee21104cb004255fa06a6aacf492eb92f264125fdec5a995",
+          "reason": "rodata before the code: strings, tables, switch jump tables"
+        },
+        {
+          "start": "0x80055b84",
+          "end": "0x80062800",
+          "sha256": "1f42022e054b1337a439453fe76637a6ff14c910167e7762323c7daedd5040a5",
+          "reason": "data after the code"
+        }
+      ]
+    },
+    {
+      "method": "psx_exe",
+      "files": [
+        "BISHI2.EXE"
+      ],
+      "entries": [],
+      "excluded_ranges": [
+        {
+          "start": "0x80010000",
+          "end": "0x80012fc0",
+          "sha256": "d5744ef511e89044a2e7c534a0a0ce15d3011459738b4778a52e0be0f9fa357e",
+          "reason": "rodata before the code: strings, tables, switch jump tables"
+        },
+        {
+          "start": "0x8004ab40",
+          "end": "0x80052800",
+          "sha256": "d2f28e5201b61e4c7f4752ec2e5b12e310374c66317d4afcbe7db592f3544679",
+          "reason": "data after the code"
+        }
+      ]
+    }
+  ],
+  "expected_records": 4,
+  "strict_bounds": true
+}

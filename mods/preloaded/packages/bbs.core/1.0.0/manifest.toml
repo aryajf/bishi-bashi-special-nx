@@ -1,0 +1,23 @@
+format_version = 5
+id = "bbs.core"
+version = "1.0.0"
+name = "Bishi Bashi Special"
+author = "Bishi Bashi Special"
+description = "60 Hz mode for the European disc."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLES-02537"
+
+[[feature]]
+id = "ntsc60"
+name = "60 Hz"
+description = "Runs the 50 Hz European version at 60 Hz."
+group = "Gameplay"
+default_enabled = true
+
+[[plugin]]
+feature = "ntsc60"
+id = "bbs.ntsc60"
+

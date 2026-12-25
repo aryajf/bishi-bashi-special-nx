@@ -1,0 +1,48 @@
+# Disc dan BIOS asli: tidak boleh masuk repo
+*.bin
+*.cue
+*.iso
+*.img
+*.chd
+*.pbp
+PS1_BIOS/
+/bios/
+/disc/
+
+# Kode hasil terjemahan dari disc, dan semua hasil build yang memuatnya
+/generated/
+/.cache/
+/build*/
+/output/
+/source/
+*.nro
+*.elf
+*.nacp
+*.nso
+*.o
+*.a
+
+# Framework pihak ketiga: di-clone ulang lalu dipatch (lihat README)
+/psxrecomp/
+
+# Rahasia
+github.txt
+*.token
+.env
+
+# Data main dan uji
+saves/
+*.mcd
+*.pst
+log.txt
+log-previous.txt
+/testing_logs/
+
+# Gambar/musik asli di root; yang dipakai build ada di assets/menu/ (tools/make_art.sh)
+/main-menu.png
+/main-menu.mp3
+/cover-art.png
+
+__pycache__/
+.DS_Store
+Thumbs.db

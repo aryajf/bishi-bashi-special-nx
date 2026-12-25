@@ -1,0 +1,73 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "BishiBashiSpecial"
+id = "SLES-02537"
+players = 5
+exe = "disc/SLES_025.37"
+disc = "disc/Bishi Bashi Special (Europe).cue"
+load_address = "0x80010000"
+entry_pc = "0x80016030"
+text_size = "0x00022000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Bishi Bashi Special (Europe).bin"
+cue_name = "Bishi Bashi Special (Europe).cue"
+boot_exe = "SLES_025.37"
+known_sizes = [207658080]
+known_md5 = [
+  "c314350fdf2b51b3598acc15d89cd788",
+]
+known_sha1 = [
+  "54a02c754fc53a2638221dea21b2a24035ac2714",
+]
+known_crc32 = [
+  "b900a023",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+# SetVideoMode in the three programs (src/bbs_mods.c, 60 Hz).
+mod_instruction_sites = ["0x80019BCC", "0x80034758", "0x80035B44"]
+out_dir = "generated"
+strict = true
+
+[runtime]
+window_title = "Bishi Bashi Special"
+memcard_dir = "saves"
+overlay_cache = true
+# The games wait for the vertical blank by polling, for up to three quarters of
+# a frame. These skip ahead to the next device event instead, at the same guest
+# cycle, which about halves the CPU work. The sites are PsyQ's v_wait (loop head and
+# test) in SLES_025.37, BISHI1.EXE and BISHI2.EXE: "if (--timeout == -1) give
+# up; while (vblanks < target)". The timeout is a private stack word whose only
+# test is that == -1.
+idle_skip = true
+idle_skip_store_counters = true
+idle_skip_store_counter_sites = ["0x800190DC", "0x80019124", "0x80033BE8", "0x80033C30", "0x80034FD4", "0x8003501C"]
+
+[video]
+renderer = "deko3d"
+offer_vulkan = true
+aspect_ratio = "4:3"
+internal_resolution = "1080p"
+dynamic_resolution = false
+render_thread = true
+frame_generation = false
+
+[controller]
+default_mode = "digital"
+p1_device = "auto"
+multitap = true
+multitap_port = 2
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "8231cc2fd9e1e9176e4efd8d8ab525151cb19218febb7ab10a25e0f53386f0c7"
